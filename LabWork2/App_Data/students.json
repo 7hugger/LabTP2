@@ -1,0 +1,34 @@
+[
+  {
+    "StudentId": 1001,
+    "LastName": "Иванов",
+    "FirstName": "Иван",
+    "GroupName": "А-11",
+    "EnrollmentDate": "2026-09-01T00:00:00",
+    "Note": "Отличник"
+  },
+  {
+    "StudentId": 1002,
+    "LastName": "Петров",
+    "FirstName": "Пётр",
+    "GroupName": "А-11",
+    "EnrollmentDate": "2026-09-01T00:00:00",
+    "Note": "Хорошист"
+  },
+  {
+    "StudentId": 1003,
+    "LastName": "Александров",
+    "FirstName": "Александр",
+    "GroupName": "А-11",
+    "EnrollmentDate": "2026-09-01T00:00:00",
+    "Note": "Задолженность по математике"
+  },
+  {
+    "StudentId": 324234,
+    "LastName": "ецуке",
+    "FirstName": "цукецу",
+    "GroupName": "цеке",
+    "EnrollmentDate": "2026-06-03T00:00:00",
+    "Note": "ййцук"
+  }
+]

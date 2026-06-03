@@ -1,0 +1,21 @@
+@model Lab2.Models.StudentModel
+
+@{
+    ViewBag.Title = "Добавить студента";
+}
+
+<h2>Добавить студента</h2>
+
+@using (Html.BeginForm("Create", "Student", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    @* Часть I, вариант А: LabelForModel + EditorForModel *@
+    @Html.LabelForModel()
+    @Html.EditorForModel()
+
+    <p>
+        <input type="submit" value="Сохранить" />
+        @Html.ActionLink("Отмена", "Index", "Student")
+    </p>
+}

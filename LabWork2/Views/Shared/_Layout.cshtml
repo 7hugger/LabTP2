@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="utf-8" />
+    <title>@ViewBag.Title</title>
+    <link href="@Url.Content("~/Content/site.css")" rel="stylesheet" type="text/css" />
+</head>
+<body>
+    <div class="menu">
+        @Html.ActionLink("Все студенты (внутренний метод)", "Index", "Student") |
+        @Html.ActionLink("Все студенты (внешний метод)", "IndexExternal", "Student") |
+        @Html.ActionLink("Добавить студента", "Create", "Student")
+    </div>
+
+    <div class="content">
+        @RenderBody()
+    </div>
+
+    <div class="footer">
+        Лабораторная работа №2 | ASP.NET MVC 5
+    </div>
+</body>
+</html>

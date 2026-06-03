@@ -1,0 +1,40 @@
+@model Lab2.Models.StudentModel
+
+@{
+    ViewBag.Title = "Просмотр студента";
+}
+
+<h2>Просмотр студента</h2>
+
+<table border="1" cellpadding="5">
+    <tr>
+        <td>@Html.LabelFor(m => m.StudentId)</td>
+        <td>@Html.DisplayFor(m => m.StudentId)</td>
+    </tr>
+    <tr>
+        <td>@Html.LabelFor(m => m.LastName)</td>
+        <td>@Html.DisplayFor(m => m.LastName)</td>
+    </tr>
+    <tr>
+        <td>@Html.LabelFor(m => m.FirstName)</td>
+        <td>@Html.DisplayFor(m => m.FirstName)</td>
+    </tr>
+    <tr>
+        <td>@Html.LabelFor(m => m.GroupName)</td>
+        <td>@Html.DisplayFor(m => m.GroupName)</td>
+    </tr>
+    <tr>
+        <td>@Html.LabelFor(m => m.EnrollmentDate)</td>
+        <td>@Html.DisplayFor(m => m.EnrollmentDate)</td>
+    </tr>
+    <tr>
+        <td>@Html.LabelFor(m => m.Note)</td>
+        <td>@Html.DisplayFor(m => m.Note)</td>
+    </tr>
+</table>
+
+<p>
+    @Html.ActionLink("Изменить", "Edit", "Student",
+        new { id = ViewBag.CurrentIndex ?? 0 }, null) |
+    @Html.ActionLink("Вернуться к списку", "Index", "Student")
+</p>

@@ -1,0 +1,73 @@
+@using Lab2.Helpers
+@model List<Lab2.Models.StudentModel>
+
+@{
+    ViewBag.Title = "Список студентов";
+
+    // Часть III: читаем bool из ViewData (вариант I)
+    bool useInline = (bool)ViewData["UseInlineHelper"];
+}
+
+<h2>Список студентов</h2>
+
+@if (useInline)
+{
+    // Внутренний вспомогательный метод (Часть III)
+    @StudentInlineHelper(Model, "Таблица студентов")
+}
+else
+{
+    // Внешний вспомогательный метод (Часть III)
+    @Html.StudentTable(Model, "Таблица студентов")
+}
+
+<p>
+    @Html.ActionLink("Добавить нового студента", "Create", "Student")
+</p>
+
+@* Внутренний вспомогательный метод — объявление (Часть III) *@
+@* Параметризованный: принимает список и заголовок *@
+@helper StudentInlineHelper(List<Lab2.Models.StudentModel> students, string title)
+{
+    <h3>@title (внутренний метод)</h3>
+
+    if (students == null || students.Count == 0)
+    {
+        <p>Список пуст.</p>
+    }
+    else
+    {
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>№</th>
+                <th>Номер зачётной книжки</th>
+                <th>Фамилия</th>
+                <th>Имя</th>
+                <th>Группа</th>
+                <th>Дата поступления</th>
+                <th>Примечание</th>
+                <th>Действия</th>
+            </tr>
+
+            @* Часть II: цикл for (вариант Б) *@
+            @for (int i = 0; i < students.Count; i++)
+            {
+                <tr>
+                    <td>@(i + 1)</td>
+                    <td>@students[i].StudentId</td>
+                    <td>@students[i].LastName</td>
+                    <td>@students[i].FirstName</td>
+                    <td>@students[i].GroupName</td>
+                    <td>@students[i].EnrollmentDate.ToString("dd.MM.yyyy")</td>
+                    <td>@students[i].Note</td>
+                    <td>
+                        @Html.ActionLink("Просмотр", "Details", "Student",
+                            new { id = i }, null) |
+                        @Html.ActionLink("Изменить", "Edit", "Student",
+                            new { id = i }, null)
+                    </td>
+                </tr>
+            }
+        </table>
+    }
+}
